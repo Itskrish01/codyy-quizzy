@@ -1,24 +1,20 @@
 # Coddy Quzzy
 
-Short, practical coding quizzes: 180 questions across HTML, CSS, JavaScript, TypeScript, React, Python, Java, C++, Go, Rust, SQL and Git. Every answer comes with a one-line explanation, so you learn something even when you get it wrong.
+A coding quiz I started in 2023 to learn React, and rebuilt in 2026. It has 180 multiple-choice questions across 12 topics (HTML, CSS, JavaScript, TypeScript, React, Python, Java, C++, Go, Rust, SQL and Git), each with a short explanation of the answer.
 
 Live: https://itskrish01-coddy-quzzy.netlify.app/
 
-## What it does
+## Notes on how it works
 
-- Pick a topic or a mixed bag from every topic, then choose 5, 10 or 15 questions and a 30s, 15s or no timer.
-- Questions are drawn at random each time and played roughly easy to hard. The options are shuffled too, so you can't memorise positions.
-- Answer with the mouse or the keyboard (`1`–`4` or `A`–`D`, then `Enter`).
-- The results screen shows accuracy, average time and your best streak, then reviews every question with the right answer and why. You can replay just the ones you missed.
-- Best scores per topic are kept in localStorage. No accounts, no backend.
+- One quiz screen is driven by data. A topic is just a file of questions in `src/data/questions/` plus an entry in `src/data/topics.ts`.
+- Each run picks random questions, sorts them easy to hard, and shuffles the options.
+- The timer, streaks and results all live in component state. Best scores are saved to localStorage; there's no backend.
+- Snippets are coloured by a small regex highlighter (`src/components/Code.tsx`) instead of a syntax library, to keep the bundle small.
+- I checked the output-prediction questions by running the snippets, but if you spot a wrong answer, open an issue.
 
-## How it's built
+Built with React, TypeScript, Vite, Tailwind and Framer Motion.
 
-React 18, TypeScript, Vite, Tailwind and Framer Motion. There's one quiz engine (`src/pages/Quiz.tsx`) driven by data, so adding a topic means adding a file of questions in `src/data/questions/` and registering it in `src/data/topics.ts`.
-
-Code snippets are coloured by a small regex highlighter in `src/components/Code.tsx` rather than a full syntax library, which keeps the bundle small. The output-prediction questions were checked by actually running the snippets.
-
-## Run it locally
+## Run it
 
 ```bash
 npm install

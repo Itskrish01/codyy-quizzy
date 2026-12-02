@@ -78,7 +78,7 @@ const Home = () => {
 
       <section className="mt-14 text-center sm:mt-20">
         <motion.p initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="inline-block rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest shadow-block-sm">
-          Pick a topic. No sign-up.
+          Coding quizzes
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
